@@ -29,21 +29,32 @@ export interface LevelDef {
   mostlyCrossing: boolean;
 }
 
-const ANY_TEN = [20, 30, 40, 50, 60, 70, 80, 90];
-const ANY_TEN_TO_100 = [20, 30, 40, 50, 60, 70, 80, 90, 100];
-
-/** Levels 1 to 10, shared by Line Up, Drop and Pop and Swap It. */
+/**
+ * Levels 1 to 10, shared by Line Up, Drop and Pop and Swap It.
+ * They get harder slowly: small numbers first (teens, then 20s and 30s), larger ones later,
+ * and the board grows from 7 by 7 by about one row a level.
+ */
 export const LEVELS: LevelDef[] = [
-  { range: { kind: 'fixed', lo: 51, hi: 57, ten: null }, dir: 'up', decoy: false, hintAfter: 5, phone: { size: 6, runs: 3 }, big: { size: 10, runs: 4 }, mostlyCrossing: false },
-  { range: { kind: 'fixed', lo: 56, hi: 62, ten: 60 }, dir: 'up', decoy: true, hintAfter: 5, phone: { size: 6, runs: 4 }, big: { size: 10, runs: 5 }, mostlyCrossing: true },
-  { range: { kind: 'around', tens: [30, 40] }, dir: 'up', decoy: true, hintAfter: 7, phone: { size: 6, runs: 5 }, big: { size: 10, runs: 6 }, mostlyCrossing: true },
-  { range: { kind: 'around', tens: ANY_TEN }, dir: 'up', decoy: true, hintAfter: 10, phone: { size: 6, runs: 5 }, big: { size: 12, runs: 7 }, mostlyCrossing: true },
-  { range: { kind: 'fixed', lo: 51, hi: 57, ten: null }, dir: 'down', decoy: false, hintAfter: 7, phone: { size: 7, runs: 5 }, big: { size: 12, runs: 7 }, mostlyCrossing: false },
-  { range: { kind: 'around', tens: ANY_TEN }, dir: 'down', decoy: true, hintAfter: 10, phone: { size: 7, runs: 6 }, big: { size: 12, runs: 8 }, mostlyCrossing: true },
-  { range: { kind: 'fixed', lo: 94, hi: 100, ten: 100 }, dir: 'up', decoy: true, hintAfter: 15, phone: { size: 7, runs: 6 }, big: { size: 14, runs: 8 }, mostlyCrossing: true },
-  { range: { kind: 'around', tens: ANY_TEN_TO_100 }, dir: 'up', decoy: true, hintAfter: null, phone: { size: 8, runs: 7 }, big: { size: 14, runs: 9 }, mostlyCrossing: true },
-  { range: { kind: 'around', tens: ANY_TEN_TO_100 }, dir: 'down', decoy: true, hintAfter: null, phone: { size: 8, runs: 7 }, big: { size: 16, runs: 10 }, mostlyCrossing: true },
-  { range: { kind: 'around', tens: ANY_TEN_TO_100 }, dir: 'both', decoy: true, hintAfter: null, phone: { size: 8, runs: 8 }, big: { size: 16, runs: 10 }, mostlyCrossing: true },
+  // 1. Teens, counting on, no ten to cross.
+  { range: { kind: 'fixed', lo: 11, hi: 17, ten: null }, dir: 'up', decoy: false, hintAfter: 5, phone: { size: 7, runs: 3 }, big: { size: 7, runs: 3 }, mostlyCrossing: false },
+  // 2. Crossing 20 (16 to 22).
+  { range: { kind: 'fixed', lo: 16, hi: 22, ten: 20 }, dir: 'up', decoy: false, hintAfter: 5, phone: { size: 7, runs: 4 }, big: { size: 7, runs: 4 }, mostlyCrossing: true },
+  // 3. Crossing 20 or 30, with the 19-to-10 trap.
+  { range: { kind: 'around', tens: [20, 30] }, dir: 'up', decoy: true, hintAfter: 7, phone: { size: 7, runs: 4 }, big: { size: 8, runs: 5 }, mostlyCrossing: true },
+  // 4. Crossing 30 or 40.
+  { range: { kind: 'around', tens: [30, 40] }, dir: 'up', decoy: true, hintAfter: 7, phone: { size: 7, runs: 5 }, big: { size: 8, runs: 5 }, mostlyCrossing: true },
+  // 5. Counting down inside the 30s.
+  { range: { kind: 'fixed', lo: 31, hi: 37, ten: null }, dir: 'down', decoy: false, hintAfter: 7, phone: { size: 8, runs: 5 }, big: { size: 9, runs: 6 }, mostlyCrossing: false },
+  // 6. Crossing 40, 50 or 60.
+  { range: { kind: 'around', tens: [40, 50, 60] }, dir: 'up', decoy: true, hintAfter: 10, phone: { size: 8, runs: 6 }, big: { size: 10, runs: 6 }, mostlyCrossing: true },
+  // 7. Counting down across 20 to 60.
+  { range: { kind: 'around', tens: [20, 30, 40, 50, 60] }, dir: 'down', decoy: true, hintAfter: 10, phone: { size: 8, runs: 6 }, big: { size: 11, runs: 7 }, mostlyCrossing: true },
+  // 8. Bigger numbers: crossing 60 to 90. All tiles one colour from here.
+  { range: { kind: 'around', tens: [60, 70, 80, 90] }, dir: 'up', decoy: true, hintAfter: 15, phone: { size: 8, runs: 7 }, big: { size: 12, runs: 8 }, mostlyCrossing: true },
+  // 9. Up to 100 (94 to 100).
+  { range: { kind: 'fixed', lo: 94, hi: 100, ten: 100 }, dir: 'up', decoy: true, hintAfter: null, phone: { size: 8, runs: 7 }, big: { size: 13, runs: 9 }, mostlyCrossing: true },
+  // 10. Any ten up to 100, up and down.
+  { range: { kind: 'around', tens: [20, 30, 40, 50, 60, 70, 80, 90, 100] }, dir: 'both', decoy: true, hintAfter: null, phone: { size: 8, runs: 8 }, big: { size: 14, runs: 10 }, mostlyCrossing: true },
 ];
 
 /** From this level on, all tiles share one colour so he has to read the digits. */
@@ -74,15 +85,17 @@ export interface CarDef {
   rows: number;
   /** Bundles and loose sticks under the number on the cards. */
   sticks: boolean;
+  /** Largest number on this car's cards, so the numbers grow from car to car. */
+  max: number;
 }
 
 export const BUILD_CARS: CarDef[] = [
-  { art: 'A', cols: 4, rows: 4, sticks: true }, // 1 Sports car
-  { art: 'E', cols: 4, rows: 4, sticks: true }, // 2 Police car
-  { art: 'D', cols: 5, rows: 4, sticks: true }, // 3 Monster truck
-  { art: 'G', cols: 5, rows: 4, sticks: false }, // 4 Racing car
-  { art: 'F', cols: 6, rows: 5, sticks: false }, // 5 Fire engine
-  { art: 'C', cols: 6, rows: 5, sticks: false }, // 6 Supercar
+  { art: 'A', cols: 4, rows: 4, sticks: true, max: 30 }, // 1 Sports car
+  { art: 'E', cols: 4, rows: 4, sticks: true, max: 40 }, // 2 Police car
+  { art: 'D', cols: 5, rows: 4, sticks: true, max: 60 }, // 3 Monster truck
+  { art: 'G', cols: 5, rows: 4, sticks: false, max: 80 }, // 4 Racing car
+  { art: 'F', cols: 6, rows: 5, sticks: false, max: 100 }, // 5 Fire engine
+  { art: 'C', cols: 6, rows: 5, sticks: false, max: 100 }, // 6 Supercar
 ];
 
 /** Seconds before the next correct card glows in Build a Car (after two wrong tries it glows at once). */

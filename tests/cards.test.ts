@@ -72,6 +72,13 @@ describe('Build a Car questions', () => {
       }
     });
   });
+  it('numbers grow from car to car: car 1 stays at 30 or under, car 2 at 40', () => {
+    const rng = makeRng(7);
+    BUILD_CARS.forEach((def, car) => {
+      for (let i = 0; i < 40; i++) makeQuestion(car, i, rng).want.forEach((v) => expect(v).toBeLessThanOrEqual(def.max));
+    });
+    expect(BUILD_CARS[0].max).toBe(30);
+  });
   it('only misplaced cards are wrong', () => {
     expect(wrongSlots([58, 60, 59], [58, 59, 60])).toEqual([1, 2]);
     expect(wrongSlots([58, 59, 60], [58, 59, 60])).toEqual([]);
